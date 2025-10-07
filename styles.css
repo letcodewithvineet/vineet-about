@@ -1,0 +1,310 @@
+/*
+ * Stylesheet for Vineet Kumar Pandey's personal about page.
+ * Inspired by the clean, dark aesthetic of Matt Palmer's site
+ * while incorporating custom colours and layouts.
+ */
+
+/* Base styles */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  background-color: #2e2a2f;
+  color: #e0e0e0;
+  line-height: 1.6;
+}
+
+a {
+  color: #b383e8;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Hero section */
+.hero-section {
+  padding: 2rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: #b383e8;
+  font-size: 0.9rem;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .hero-content {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+.hero-image {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.hero-text h1 {
+  margin: 0 0 0.3rem;
+  font-size: 2.5rem;
+  color: #ffffff;
+}
+
+.hero-text .tagline {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #c7c7c7;
+}
+
+/* Sections */
+section {
+  padding: 1rem;
+  max-width: 1200px;
+  margin: 0 auto 2rem auto;
+}
+
+section h2 {
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+  color: #ffffff;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 0.5rem;
+}
+
+/* Grid layout for competencies and projects */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 992px) {
+  .grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.card {
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.card h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+  font-size: 1.2rem;
+}
+
+.card p {
+  margin: 0.25rem 0;
+  color: #d5d5d5;
+  font-size: 0.95rem;
+}
+
+/* Timeline styles */
+.timeline .job {
+  margin-bottom: 2rem;
+}
+
+.timeline h3 {
+  margin-bottom: 0.25rem;
+  color: #ffffff;
+  font-size: 1.25rem;
+}
+
+.timeline .time {
+  font-size: 0.85rem;
+  color: #9e9e9e;
+  margin-bottom: 0.5rem;
+}
+
+.timeline ul {
+  padding-left: 1.2rem;
+  list-style-type: disc;
+}
+
+.timeline li {
+  margin-bottom: 0.4rem;
+  color: #d0d0d0;
+  font-size: 0.95rem;
+}
+
+/* Education and personal info lists */
+.education ul,
+.education li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.education li {
+  margin-bottom: 0.5rem;
+  padding-left: 0.75rem;
+  position: relative;
+  color: #d5d5d5;
+  font-size: 0.95rem;
+}
+
+.education li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #b383e8;
+}
+
+.personal p,
+.contact p {
+  margin: 0.3rem 0;
+  font-size: 0.95rem;
+}
+
+/* Chat widget */
+.chat-toggle {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #b383e8;
+  color: #ffffff;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.chat-toggle:hover {
+  transform: scale(1.05);
+}
+
+.chat-widget {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 320px;
+  max-height: 500px;
+  background-color: #383340;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.chat-widget.closed {
+  display: none;
+}
+
+.chat-header {
+  background-color: #b383e8;
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-header h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.chat-header button {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 0.75rem;
+  background-color: #2e2a2f;
+  overflow-y: auto;
+}
+
+.message {
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  max-width: 85%;
+  font-size: 0.9rem;
+  word-wrap: break-word;
+}
+
+.bot-message {
+  background-color: #444054;
+  color: #ffffff;
+  align-self: flex-start;
+}
+
+.user-message {
+  background-color: #b383e8;
+  color: #ffffff;
+  align-self: flex-end;
+}
+
+.chat-input {
+  display: flex;
+  border-top: 1px solid #55515c;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 0.75rem;
+  background-color: #2e2a2f;
+  color: #ffffff;
+  border: none;
+  font-size: 0.9rem;
+}
+
+.chat-input button {
+  padding: 0.75rem 1rem;
+  background-color: #b383e8;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+}
+
+.chat-input input:focus,
+.chat-input button:focus,
+.chat-toggle:focus,
+.back-link:focus {
+  outline: 2px solid #b383e8;
+  outline-offset: 2px;
+}
